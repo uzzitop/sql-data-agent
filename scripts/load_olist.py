@@ -38,10 +38,7 @@ def connection_info():
 
 
 def check_files():
-    missing = []
-    for name in TABLE_FILES.values():
-        if not (DATA_DIR / name).exists():
-            missing.append(name)
+    missing = [name for name in TABLE_FILES.values() if not (DATA_DIR / name).exists()]
     if missing:
         raise SystemExit(f"ERROR: missing CSV files in {DATA_DIR}: {missing}")
 
@@ -66,10 +63,7 @@ def create_tables(conn, schema_sql):
 
 def count_csv_rows(csv_path):
     with open(csv_path, encoding="utf-8", newline="") as f:
-        total = 0
-        for csv_row in csv.reader(f):
-            total = total + 1
-        return total - 1  # minus the header
+        return sum(1 for _ in csv.reader(f)) - 1  # minus the header
 
 
 def load_table(conn, table, csv_path):
