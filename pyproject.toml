@@ -1,7 +1,7 @@
 [project]
 name = "sql-data-agent"
 version = "0.1.0"
-description = "Add your description here"
+description = "Ask a Postgres database questions in Spanish; an LLM agent writes safe, read-only SQL."
 readme = "README.md"
 authors = [
     { name = "uzzitop", email = "194562920+uzzitop@users.noreply.github.com" }
