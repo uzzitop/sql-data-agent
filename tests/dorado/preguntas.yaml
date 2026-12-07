@@ -51,3 +51,40 @@
   question: "¿Cuánto se vendió de belleza y salud en pedidos entregados?"
   sql: "SELECT SUM(order_items.price) FROM order_items JOIN products ON order_items.product_id = products.product_id JOIN orders ON order_items.order_id = orders.order_id WHERE products.product_category_name = 'beleza_saude' AND orders.order_status = 'delivered';"
   expected: 1233131.72
+
+# Questions with dates. When the result has several rows or columns,
+# "expected" is a list of rows. Durations are written as Postgres shows them.
+
+- id: 11
+  question: "¿Cuántos pedidos se hicieron en 2017?"
+  sql: "SELECT COUNT(order_id) FROM orders WHERE order_purchase_timestamp >= '2017-01-01' AND order_purchase_timestamp < '2018-01-01';"
+  expected: 45101
+
+- id: 12
+  question: "¿Cuántos pedidos entregados llegaron tarde?"
+  sql: "SELECT COUNT(order_id) FROM orders WHERE order_status = 'delivered' AND order_delivered_customer_date > order_estimated_delivery_date;"
+  expected: 7826
+
+- id: 13
+  question: "¿Cuánto tarda en promedio un pedido en llegar?"
+  sql: "SELECT AVG(order_delivered_customer_date - order_purchase_timestamp) FROM orders WHERE order_status = 'delivered';"
+  expected: "12 days 13:23:49.957272"
+
+- id: 14
+  question: "¿Cuánto se vendió cada año?"
+  sql: "SELECT EXTRACT(YEAR FROM orders.order_purchase_timestamp), SUM(order_items.price) FROM order_items JOIN orders ON order_items.order_id = orders.order_id WHERE orders.order_status = 'delivered' GROUP BY EXTRACT(YEAR FROM orders.order_purchase_timestamp);"
+  expected:
+    - [2016, 40470.98]
+    - [2017, 5962902.01]
+    - [2018, 7218125.12]
+
+- id: 15
+  question: "¿Qué mes vendió más?"
+  sql: "SELECT DATE_TRUNC('month', orders.order_purchase_timestamp), SUM(order_items.price) FROM order_items JOIN orders ON order_items.order_id = orders.order_id WHERE orders.order_status = 'delivered' GROUP BY DATE_TRUNC('month', orders.order_purchase_timestamp) ORDER BY SUM(order_items.price) DESC LIMIT 1;"
+  expected:
+    - ["2017-11-01", 987765.37]
+
+- id: 16
+  question: "¿Cuánto tarda la paquetería en entregar un pedido?"
+  sql: "SELECT AVG(order_delivered_customer_date - order_delivered_carrier_date) FROM orders WHERE order_status = 'delivered';"
+  expected: "8 days 31:55:37.66581"
