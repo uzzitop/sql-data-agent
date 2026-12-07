@@ -26,3 +26,28 @@
   question: "¿Cuál es la calificación promedio de Olist?"
   sql: "SELECT AVG(review_score) FROM order_reviews;"
   expected: 4.0864
+
+- id: 6
+  question: "¿Cuántos pedidos hicieron clientes del estado de São Paulo?"
+  sql: "SELECT COUNT(*) FROM orders JOIN customers ON orders.customer_id = customers.customer_id WHERE customers.customer_state = 'SP';"
+  expected: 41746
+
+- id: 7
+  question: "¿Cuántas unidades se vendieron de la categoría belleza y salud?"
+  sql: "SELECT COUNT(*) FROM order_items JOIN products ON order_items.product_id = products.product_id WHERE products.product_category_name = 'beleza_saude';"
+  expected: 9670
+
+- id: 8
+  question: "¿Cuánto dinero vendieron los vendedores del estado de São Paulo?"
+  sql: "SELECT SUM(order_items.price) FROM order_items JOIN sellers ON order_items.seller_id = sellers.seller_id WHERE sellers.seller_state = 'SP';"
+  expected: 8753396.21
+
+- id: 9
+  question: "¿Cuánto vendió Olist en pedidos entregados?"
+  sql: "SELECT SUM(order_items.price) FROM order_items JOIN orders ON order_items.order_id = orders.order_id WHERE orders.order_status = 'delivered';"
+  expected: 13221498.11
+
+- id: 10
+  question: "¿Cuánto se vendió de belleza y salud en pedidos entregados?"
+  sql: "SELECT SUM(order_items.price) FROM order_items JOIN products ON order_items.product_id = products.product_id JOIN orders ON order_items.order_id = orders.order_id WHERE products.product_category_name = 'beleza_saude' AND orders.order_status = 'delivered';"
+  expected: 1233131.72
