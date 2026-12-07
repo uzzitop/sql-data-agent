@@ -227,3 +227,8 @@ data/
 
 #
 CTO_RADAR_OBSERVACIONES.md
+
+# Archivos personales (nunca al repo)
+CLAUDE.md
+CLAUDE.local.md
+personal/
