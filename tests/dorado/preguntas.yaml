@@ -1,0 +1,28 @@
+# Golden questions: each one has the correct SQL and the result it returned
+# in the real database. In M3 the agent answers the same questions and its
+# result is compared against "expected".
+
+- id: 1
+  question: "¿Cuántos pedidos se entregaron?"
+  sql: "SELECT COUNT(*) FROM orders WHERE order_status = 'delivered';"
+  expected: 96478
+
+- id: 2
+  question: "¿Cuántos clientes únicos (personas reales) tiene Olist?"
+  sql: "SELECT COUNT(DISTINCT customer_unique_id) FROM customers;"
+  expected: 96096
+
+- id: 3
+  question: "¿Cuántos pedidos se pagaron con boleto?"
+  sql: "SELECT COUNT(DISTINCT order_id) FROM order_payments WHERE payment_type = 'boleto';"
+  expected: 19784
+
+- id: 4
+  question: "¿Cuántos pedidos recibieron la peor calificación (1 estrella)?"
+  sql: "SELECT COUNT(DISTINCT order_id) FROM order_reviews WHERE review_score = 1;"
+  expected: 11393
+
+- id: 5
+  question: "¿Cuál es la calificación promedio de Olist?"
+  sql: "SELECT AVG(review_score) FROM order_reviews;"
+  expected: 4.0864
