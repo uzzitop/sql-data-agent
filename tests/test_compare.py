@@ -1,5 +1,5 @@
 from decimal import Decimal
-
+from datetime import timedelta
 from sql_data_agent.compare import compare_results
 
 
@@ -14,4 +14,6 @@ def test_different_value_does_not_match():
 
 def test_different_row_count_does_not_match():
      assert not compare_results([(1,),(2,)],[[1]])
-    
+
+def test_duration_matches():
+    assert compare_results([(timedelta(days=9, seconds=28537.66581),)], [["8 days 31:55:37.66581"]])    
