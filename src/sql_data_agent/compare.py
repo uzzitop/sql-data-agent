@@ -7,7 +7,7 @@ can return the same correct answer.
 import math
 from datetime import datetime, timedelta
 from decimal import Decimal
-
+from datetime import timedelta
 
 def duration_to_seconds(text):
     """Convert a Postgres duration ("8 days 31:55:37.66581") to seconds."""
@@ -46,15 +46,15 @@ def cells_equal(actual, expected):
     return math.isclose(actual, expected, abs_tol=0.001)
 
 
-def compare_results(rows, expected):
+def compare_results(actual_rows, expected):
     """Check if the rows from Postgres match the expected value from the YAML."""
     # A single value in the YAML (96478) becomes one row with one cell: [[96478]].
     if not isinstance(expected, list):
         expected = [[expected]]
-    if len(rows) != len(expected):
+    if len(actual_rows) != len(expected):
         return False
-    for i in range(len(rows)):
-        actual_row = rows[i]
+    for i in range(len(actual_rows)):
+        actual_row = actual_rows[i]
         expected_row = expected[i]
         if len(actual_row) != len(expected_row):
             return False
@@ -62,3 +62,6 @@ def compare_results(rows, expected):
             if not cells_equal(actual_row[j], expected_row[j]):
                 return False
     return True
+
+def test_duration_matches():
+    assert compare_results([(timedelta(days=9, seconds=28537.66581),)], [["8 days 31:55:37.66581"]])
