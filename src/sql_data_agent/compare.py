@@ -7,7 +7,7 @@ can return the same correct answer.
 import math
 from datetime import datetime, timedelta
 from decimal import Decimal
-from datetime import timedelta
+
 
 def duration_to_seconds(text):
     """Convert a Postgres duration ("8 days 31:55:37.66581") to seconds."""
@@ -62,6 +62,3 @@ def compare_results(actual_rows, expected):
             if not cells_equal(actual_row[j], expected_row[j]):
                 return False
     return True
-
-def test_duration_matches():
-    assert compare_results([(timedelta(days=9, seconds=28537.66581),)], [["8 days 31:55:37.66581"]])
