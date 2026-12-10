@@ -25,8 +25,5 @@ def connection_info():
 @pytest.mark.parametrize("question", load_questions())
 def test_golden_sql(question):
     with psycopg.connect(connection_info()) as conn:
-        @pytest.mark.parametrize("question", load_questions())
-        def test_golden_sql(question):
-            with psycopg.connect(connection_info()) as conn:
-                actual_rows = conn.execute(question["sql"]).fetchall()
-            assert compare_results(actual_rows, question["expected"]), f"Question {question['id']} returned {actual_rows}"    
+        actual_rows = conn.execute(question["sql"]).fetchall()
+    assert compare_results(actual_rows, question["expected"]), f"Question {question['id']} returned {actual_rows}"
