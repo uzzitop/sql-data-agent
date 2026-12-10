@@ -49,7 +49,7 @@ uv run pytest
 
 ## What I learned (decision log)
 
-**Golden-question validation (M1).** Before using the 16 golden questions to grade the agent, a test checks the answer key itself: it loads as a list, ids are unique, every question has its 5 fields and each `categoria` (`facil`, `join`, `fechas`) is valid. A broken answer key would produce a wrong score without anyone noticing, so the key gets tested first. Error messages name the exact field and question that failed, and I proved the tests fail when they should by breaking the file on purpose.
+**Golden-question validation (M1).** Before using the 16 golden questions to grade the agent, a test checks the answer key itself: it loads as a list, ids are unique, every question has its 5 fields and each `category` (`easy`, `join`, `dates`) is valid. A broken answer key would produce a wrong score without anyone noticing, so the key gets tested first. Error messages name the exact field and question that failed, and I proved the tests fail when they should by breaking the file on purpose.
 
 ## License
 
