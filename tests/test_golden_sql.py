@@ -21,7 +21,16 @@ def connection_info():
     )
 
 
-# 🆕 runs test_golden_sql once per question
+def database_is_up():
+    try:
+        with psycopg.connect(connection_info()):
+            return True
+    except psycopg.OperationalError:
+        return False
+
+
+# Runs test_golden_sql once per question
+@pytest.mark.skipif(not database_is_up(), reason="Postgres is not running. Start it with: docker compose start")
 @pytest.mark.parametrize("question", load_questions())
 def test_golden_sql(question):
     with psycopg.connect(connection_info()) as conn:
