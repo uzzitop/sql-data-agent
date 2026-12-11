@@ -1,14 +1,14 @@
 """Create the Olist tables, load the CSV files and check the row counts (T1.3)."""
 
 import csv
-import os
 import re
 from pathlib import Path
 
 import psycopg
-from dotenv import load_dotenv
 
-load_dotenv()
+from sql_data_agent.config import connection_info
+
+
 
 SCHEMA_FILE = Path("sql/schema.sql")
 DATA_DIR = Path("data/raw")
@@ -28,13 +28,6 @@ TABLE_FILES = {
 }
 
 
-def connection_info():
-    return (
-        f"host=localhost port=5432 "
-        f"dbname={os.environ['POSTGRES_DB']} "
-        f"user={os.environ['POSTGRES_USER']} "
-        f"password={os.environ['POSTGRES_PASSWORD']}"
-    )
 
 
 def check_files():
