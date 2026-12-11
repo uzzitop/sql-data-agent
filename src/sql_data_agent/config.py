@@ -7,13 +7,19 @@ class Settings(BaseSettings):
     postgres_user: str
     postgres_password: str
     postgres_db: str
+    agente_lector_password: str
 
 
-def connection_info():
+def connection_info(reader=False):
     settings = Settings()
+    user = settings.postgres_user
+    password = settings.postgres_password
+    if reader:
+        user = "agente_lector"
+        password = settings.agente_lector_password
     return (
         f"host=127.0.0.1 port=5432 connect_timeout=5 "
         f"dbname={settings.postgres_db} "
-        f"user={settings.postgres_user} "
-        f"password={settings.postgres_password}"
+        f"user={user} "
+        f"password={password}"
     )
