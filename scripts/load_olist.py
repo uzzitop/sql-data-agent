@@ -1,11 +1,8 @@
 """Create the Olist tables, load the CSV files and check the row counts (T1.3)."""
-
 import csv
 import re
 from pathlib import Path
-
 import psycopg
-
 from sql_data_agent.config import connection_info
 
 

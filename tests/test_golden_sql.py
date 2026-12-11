@@ -1,8 +1,6 @@
 import psycopg
 import pytest
-
 from sql_data_agent.config import connection_info
-
 from sql_data_agent.compare import compare_results
 # Reuses the loader you already wrote (same as importing compare_results).
 from test_golden_questions import load_questions
