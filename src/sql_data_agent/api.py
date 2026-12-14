@@ -1,8 +1,12 @@
+import psycopg
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
-app = FastAPI()
+from sql_data_agent.config import connection_info
 
+
+app = FastAPI()
+FIXED_SQL = "SELECT count(*) FROM orders"
 
 class QueryRequest(BaseModel):
     question: str = Field(min_length=1)
@@ -21,4 +25,6 @@ def health():
 
 @app.post("/query")
 def query(request: QueryRequest) -> QueryResponse:
-    return QueryResponse(answer="Fixed answer for now", sql="SELECT 1", rows=[[1]])
+    with psycopg.connect(connection_info(reader=True)) as conn:
+        rows = conn.execute(FIXED_SQL).fetchall()
+    return QueryResponse(answer=f"There are {rows[0][0]} orders", sql=FIXED_SQL, rows=rows)
