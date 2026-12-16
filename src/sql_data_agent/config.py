@@ -22,4 +22,4 @@ def connection_info(reader=False):
         f"dbname={settings.postgres_db} "
         f"user={user} "
         f"password={password}"
-    
+    )
