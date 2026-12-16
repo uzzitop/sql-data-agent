@@ -8,7 +8,7 @@ class Settings(BaseSettings):
     postgres_password: str
     postgres_db: str
     agente_lector_password: str
-
+    anthropic_api_key: str
 
 def connection_info(reader=False):
     settings = Settings()
